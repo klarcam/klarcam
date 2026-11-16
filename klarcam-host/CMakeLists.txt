@@ -12,7 +12,7 @@
 # The engine protocol (protocol/, MIT) is all it shares with the engine.
 cmake_minimum_required(VERSION 3.28)
 if(NOT DEFINED PROJECT_NAME)
-  project(klarcam-host VERSION 0.4.0 LANGUAGES CXX RC)
+  project(klarcam-host VERSION 0.5.0 LANGUAGES CXX RC)
   set(CMAKE_CXX_STANDARD 20)
   set(CMAKE_CXX_STANDARD_REQUIRED ON)
   set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")

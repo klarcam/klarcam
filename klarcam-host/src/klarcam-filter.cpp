@@ -604,6 +604,8 @@ std::string license_text(FilterData *f)
 	if (kce::get_bool(st, "licensed", false))
 		snprintf(buf, sizeof(buf), "%s %s (KlarCam %d.x)", T_("Licensed"), kce::get_string(st, "license_email").c_str(),
 			 static_cast<int>(kce::get_int(st, "license_major", 1)));
+	else if (kce::get_bool(st, "beta", false))
+		snprintf(buf, sizeof(buf), "%s", T_(kce::get_bool(st, "trial_over", false) ? "BetaOver" : "Beta"));
 	else if (kce::get_bool(st, "trial_over", false))
 		snprintf(buf, sizeof(buf), "%s", T_("TrialOver"));
 	else
@@ -696,7 +698,7 @@ obs_properties_t *filter_get_properties(void *data)
 	obs_property_list_add_int(preset, T_("Preset.Stream"), 2);
 	obs_property_set_modified_callback(preset, preset_modified);
 	obs_properties_add_text(props, "license_info", license_text(f).c_str(), OBS_TEXT_INFO);
-	if (!f || !kce::get_bool(st, "licensed", false)) {
+	if (!f || (!kce::get_bool(st, "licensed", false) && !kce::get_bool(st, "beta", false))) {
 		obs_property_t *lic = obs_properties_add_text(props, S_LICENSE_KEY, T_("LicenseKey"), OBS_TEXT_DEFAULT);
 		describe(lic, "LicenseKey");
 		obs_property_set_modified_callback(lic, license_modified);
@@ -733,6 +735,7 @@ obs_properties_t *filter_get_properties(void *data)
 	add_slider(light_props, S_FACE_LIGHT_REACH, "FaceLightReach", 1.2, 3.0, 0.05);
 	add_slider(light_props, S_BACKGROUND, "Background", -1.5, 1.5, 0.05);
 	add_slider(light_props, S_BACKGROUND_RADIAL, "BackgroundRadial", 0.0, 1.0, 0.01);
+	add_bool(light_props, S_BG_GUIDED, "BgGuided");
 	obs_properties_add_text(light_props, "keylight_info", T_("KeyLight"), OBS_TEXT_INFO);
 	add_slider(light_props, S_RELIGHT, "Relight", 0.0, 1.0, 0.01);
 	add_slider(light_props, S_RELIGHT_DIR, "RelightDir", -1.0, 1.0, 0.01);
@@ -815,6 +818,7 @@ obs_properties_t *filter_get_properties(void *data)
 		}
 	}
 	add_slider(lut_props, S_FILM, "Film", 0.0, 1.0, 0.01);
+	add_bool(lut_props, S_LOOK_HUE_LOCK, "LookHueLock");
 	obs_properties_add_text(lut_props, "lut_info", T_("LutInfo"), OBS_TEXT_INFO);
 	obs_properties_add_group(props, "lut_group", T_("LutGroup"), OBS_GROUP_NORMAL, lut_props);
 

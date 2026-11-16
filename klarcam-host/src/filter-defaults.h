@@ -39,6 +39,7 @@ constexpr const char *S_RELIGHT_EDGE = "relight_edge";
 constexpr const char *S_TEETH = "teeth_whiten";
 constexpr const char *S_EYE_BRIGHTEN = "eye_brighten";
 constexpr const char *S_FILM = "film";
+constexpr const char *S_LOOK_HUE_LOCK = "look_hue_lock";
 constexpr const char *S_RADIUS = "radius";
 constexpr const char *S_SKIN_GATE = "skin_gate";
 constexpr const char *S_DEBUG_VIEW = "debug_view";
@@ -52,6 +53,7 @@ constexpr const char *S_AUTO_EXPOSURE = "auto_exposure";
 constexpr const char *S_AUTO_TARGET = "auto_target_ire";
 constexpr const char *S_BACKGROUND = "background_ev";
 constexpr const char *S_BACKGROUND_RADIAL = "background_radial";
+constexpr const char *S_BG_GUIDED = "bg_guided";
 constexpr const char *S_FACE_LIGHT = "face_light";
 constexpr const char *S_FACE_LIGHT_REACH = "face_light_reach";
 constexpr const char *S_AUTO_FRAME = "auto_frame";
@@ -123,6 +125,7 @@ inline constexpr DefaultValue kDefaults[] = {
 	{S_TEETH, 'd', 0.0f, nullptr},
 	{S_EYE_BRIGHTEN, 'd', 0.0f, nullptr},
 	{S_FILM, 'd', 0.0f, nullptr},
+	{S_LOOK_HUE_LOCK, 'b', 1, nullptr},
 	{S_RADIUS, 'i', 4, nullptr},
 	{S_SKIN_GATE, 'd', 0.8f, nullptr},
 	{S_DEBUG_VIEW, 'i', kDebugOff, nullptr},
@@ -144,6 +147,7 @@ inline constexpr DefaultValue kDefaults[] = {
 	{S_AUTO_TARGET, 'd', 67.0f, nullptr},
 	{S_BACKGROUND, 'd', 0.0f, nullptr},
 	{S_BACKGROUND_RADIAL, 'd', 0.0f, nullptr},
+	{S_BG_GUIDED, 'b', 1, nullptr},
 	{S_FACE_LIGHT, 'd', 0.0f, nullptr},
 	{S_FACE_LIGHT_REACH, 'd', 2.0f, nullptr},
 	{S_AUTO_FRAME, 'b', 0, nullptr},

@@ -1,0 +1,7 @@
+# Line endings of the host's source, also for `git archive <commit>:obs-host`
+# (scripts/pack-host-source.ps1): an archive of the subtree does not see the
+# repository's root .gitattributes, so without this file the zip's text files
+# followed the machine's core.autocrlf (CRLF on Windows, LF elsewhere) and the
+# same commit gave different zips. The rules are the root's that apply here.
+* text=auto eol=lf
+*.ps1 text eol=crlf
