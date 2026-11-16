@@ -48,6 +48,13 @@ earlier ones left.
   stubble) always goes back in, so the skin keeps its grain.
 - **Color over brightness.** The smoothing evens out color more than brightness, so
   redness and blotches calm down while the skin keeps its relief.
+- **Lips with the skin.** The lips follow the skin tone correction of the skin around
+  them, so they keep their natural distance to it and do not turn lilac.
+- **Person detection.** KlarCam separates you from the background with MediaPipe's
+  Selfie Multiclass model, which knows clothes and hair. On a graphics card that is
+  too slow for it, KlarCam switches to the simpler Selfie Segmentation model for the
+  rest of the session by itself; the log then has a line starting with `tracker: the
+  multiclass segmentation`.
 
 **Status lines that say "measuring".** OBS draws the properties once when you open
 them. Lines such as "Room light: measuring" or "Frame: measuring" update when you
@@ -68,6 +75,7 @@ tone correction and LUTs.
 | Face light reach (face widths) | 2.00 | 2.00 | 2.00 |
 | Background vs. you (EV) | 0 | 0 | 0 |
 | Background falloff | 0 | 0 | 0 |
+| Refine the edge at hands and arms | on | on | on |
 | Smoothing | 0.60 | 0.20 | 0.27 |
 | Sharpen (edges) | 0.25 | 0.30 | 0.55 |
 | Smoothing radius (px) | 4 | 4 | 4 |
@@ -93,6 +101,7 @@ tone correction and LUTs.
 | Contrast look, applies to | 0, Whole frame | 0, Whole frame | 0.11, Whole frame |
 | Custom LUT, applies to | 0, Whole frame | 0, Whole frame | 0, Whole frame |
 | Film look (grade) | 0 | 0 | 0.29 |
+| Keep the skin hue under the looks | on | on | on |
 
 A preset leaves alone: Framing (auto frame, face height and the locked frame), the
 beard settings, the measured room-light side, A/B, the vectorscope, the measurement
@@ -106,17 +115,17 @@ the preset first and set the levels after.
 |---|---|---|---|
 | **A/B: show the original** | on / off | off | Sends the untouched camera frame to the output. The vectorscope and the measurement keep working on the processed frame, so you can compare. |
 | **Preset** | (keep the current values), Natural, Stream | (keep the current values) | Applies a look once, see [Presets](#presets-natural-and-stream). The list then returns to "(keep the current values)". |
-| **License key** | text | empty | Paste your key once. It is checked as soon as the KlarCam engine runs, stored for the filter in OBS and the app, and the field is cleared. The field shows only while no key is stored. |
 
-The line above **License key** shows the license state:
+The line below **Preset** shows the state of the free beta:
 
-- `Trial: N days left, then the filter passes the video through. One-time purchase at klarcam.com`
-- `Trial over: the filter passes the video through until a key is entered (klarcam.com).`
-- `Licensed to <e-mail> (KlarCam 1.x)`
+- `Free beta: everything works until 31 Dec 2027. Newer versions at klarcam.com.`
+- `This beta ended on 31 Dec 2027: the filter passes the video through. Get the current version at klarcam.com.`
+- `Licensed to <e-mail> (KlarCam 1.x)` when a key from an earlier purchase is stored
 
-While the KlarCam engine is still starting, the line shows the engine's state instead,
-as in [Diagnostics](#diagnostics). A rejected key shows its reason on that line; the reasons are listed in
-[Troubleshooting](troubleshooting.md#a-key-is-rejected).
+The beta needs no key, and the filter has no key field. While the KlarCam engine is
+still starting, the line shows the engine's state instead, as in
+[Diagnostics](#diagnostics). If a stored key no longer passes, the reason follows on
+the line in brackets; see [The free beta](troubleshooting.md#the-free-beta).
 
 ## Framing
 
@@ -156,6 +165,7 @@ and the key light.
 | **Face light reach (face widths)** | 1.2 to 3 | 2.00 | Where the face light has faded out, in face widths from the face's center: 1.2 the head alone, 2 down to the collar, 3 the shoulders too. |
 | **Background vs. you (EV)** | -1.5 to +1.5 EV | 0 | Everything outside your silhouette, relative to you. Negative darkens the room and separates you from the wall; positive lifts the wall, and its noise with it. |
 | **Background falloff** | 0 to 1 | 0 | 0: the same Background vs. you value everywhere outside you. 1: none right next to your head, growing to the full value about two face widths away, like a vignette. |
+| **Refine the edge at hands and arms** | on / off | on | Away from your head, the background's edge follows the colors of the picture, so the wall between spread fingers and around a moving hand gets the background's level instead of a bright seam. Your head keeps its own edge. Off: the edge of the person detection alone, for comparing. |
 
 ### Key light
 
@@ -195,8 +205,12 @@ locked" or "frontal, locked (the slider's sign is the side)".
   side brighter and the other darker, without brightening it overall.
 - **Background vs. you:** stay within about half a stop (-0.5 to +0.5 EV) and light
   the wall for the rest. The further you push it, the more the edge of your silhouette
-  shows. Against a strongly darkened wall, a moving arm or a white shirt can flicker at
-  the edge: that is the limit of the person detection, not of the setting.
+  shows. With **Refine the edge at hands and arms** on, the edge away from your head
+  follows the colors of the picture: no bright seam between spread fingers or around
+  a moving hand. Two limits remain: a hand over your head itself (the ear, the hair
+  or the face) keeps the person detection's edge, and an outline with little color
+  contrast to the wall, such as a white shirt against a bright wall, stays at the
+  limit of the person detection.
 - **Background falloff:** raise it when a light or dark halo shows next to your head
   at stronger Background vs. you values. Its best value depends on the room.
 - **Key light:** keep **Follow the room's light (side)** on. A key light opposite to
@@ -212,9 +226,9 @@ locked" or "frontal, locked (the slider's sign is the side)".
 
 | Control | Range | Default | What it changes |
 |---|---|---|---|
-| **Smoothing** | 0 to 1 | 0.60 | Evens out the skin: flat areas blend toward their surroundings while edges stay, because the strength follows the local detail. Acts on the face skin only; eyes, brows and lips are left out. |
+| **Smoothing** | 0 to 1 | 0.60 | Evens out the skin: flat areas blend toward the surrounding skin while edges stay, because the strength follows the local detail. Acts on the face skin only; eyes, brows and lips are left out. |
 | **Sharpen (edges)** | 0 to 1 | 0.25 | Sharpens the face's edges (eyes, brows, lips, contours) and leaves flat skin and pores alone. |
-| **Smoothing radius (px)** | 1 to 16 | 4 | The radius of the blur the smoothing evens out toward, in pixels of the processed frame. |
+| **Smoothing radius (px)** | 1 to 16 | 4 | The radius of the blur the smoothing evens out toward, in pixels of a 1080p picture, scaled with the picture height. |
 | **Skin tone detection** | 0 to 1 | 0.80 | How strictly the smoothing keeps to skin-colored pixels inside the face. 0 ignores the color and smooths the whole face area; 1 smooths only what looks like skin. |
 | **Detect the beard automatically** | on / off | on | Compares the texture of the lower face with that of the cheeks: stubble is dense texture, bare skin is not. The line below shows "Beard detected: N %". The Beard slider is then the strength for what is detected. |
 | **Beard (keep stubble)** | 0 to 1 | 1.00 | Keeps the lower face (upper lip, chin, jaw, the cheeks below the cheek line) out of the smoothing and out of the skin statistics, so a beard or stubble keeps its texture. Tone correction, key light and LUTs still cover the whole face. |
@@ -227,9 +241,11 @@ locked" or "frontal, locked (the slider's sign is the side)".
 - **Sharpen (edges):** a webcam already sharpens in the camera, so 0.2 to 0.3 is
   plenty there. With a beard, high values make the stubble look crisper; the
   smoothing itself leaves stubble alone.
-- **Smoothing radius (px):** both presets keep 4. The radius counts pixels, so the
-  same value covers less of the face at 4K than at 1080p, and less when the face is
-  larger in the frame (Auto frame zooms the face up).
+- **Smoothing radius (px):** both presets keep 4. 4 evens out blotches and keeps the
+  skin's relief; 1 is almost off. The radius counts pixels of a 1080p picture and is
+  scaled with the picture height, so the same value looks the same at every
+  resolution. It still covers less of the face when the face is larger in the frame
+  (closer to the camera, or zoomed up by Auto frame).
 - **Skin tone detection:** the smoothing stays inside the face either way; this
   setting decides how much the skin color matters within it.
 - **Beard:** check what is kept out with **Debug view > Show smoothing mask**. Without
@@ -291,6 +307,7 @@ whitening 0.53.
 | **Custom LUT** | 0 to 1 | 0 | Strength of your own LUT. |
 | **Applies to** (one per LUT) | Face skin, Person (face, neck, hair), Whole frame | Person for the red and yellow LUTs, Whole frame for Contrast look and Custom LUT | **Face skin:** the face mask, eyes, brows and lips excluded. **Person:** your silhouette from the person detection, the face always included. **Whole frame:** like an OBS LUT filter. |
 | **Film look (grade)** | 0 to 1 | 0 | A filmic grade: lifted blacks, a gentle S-curve, teal shadows and warm highlights. |
+| **Keep the skin hue under the looks** | on / off | on | The contrast look and the film look set brightness and contrast on your face but leave its hue where the skin tone correction put it; the room gets the full look. Off shows the looks as they are, for comparing. The red and yellow reductions and the custom LUT are not affected. |
 
 **Good to know.**
 
@@ -300,6 +317,11 @@ whitening 0.53.
   background out of it. You can therefore move an Apply LUT filter into KlarCam's
   custom slot.
 - The LUTs come after the skin-tone correction, so the correction does not undo them.
+- **Keep the skin hue under the looks** acts on the face skin only (eyes, brows and
+  lips excluded) and only while a face is tracked. With **Whole frame** or **Person**,
+  everything else in the region gets the full look: the room, the neck, the hands, the
+  hair and the lips. With **Face skin**, the contrast look still sets brightness and
+  contrast there, and only the hue stays.
 - If a `.cube` file cannot be used, a warning with the reason appears in the LUT
   group.
 
@@ -346,7 +368,8 @@ for the first measured frame (refresh in a moment)."
 The debug views:
 
 - **Show smoothing mask:** where the smoothing acts, and where the beard is kept out.
-- **Show blurred layer:** what the smoothing evens out toward.
+- **Show blurred layer:** what the smoothing evens out toward: the average of the
+  surrounding skin inside the skin, the picture itself outside it.
 - **Show face landmarks:** the 468 tracked points; use it to check the face tracking.
 - **Show tone change:** the skin-tone correction, amplified.
 - **Face only: original (for scopes)** and **Face only: processed (for scopes):** only
@@ -437,7 +460,8 @@ The Eyes and teeth section starts collapsed.
 ### Look
 
 The app's **Look** section holds what the filter in OBS calls Color LUTs: **Film look
-(grade)** first, then **Reduce red skin**, **Reduce yellow skin** and **Contrast look**,
+(grade)** first, then **Keep the skin hue under the looks**, then **Reduce red skin**,
+**Reduce yellow skin** and **Contrast look**,
 each with its own **applies to** list, then your own LUT: the file path, **Browse...**,
 **Clear**, and the **Custom** slider with its **applies to** list.
 
@@ -475,20 +499,22 @@ updates live.
 |---|---|---|
 | **GPU** | Automatic | Which graphics card runs KlarCam. "Automatic (most memory: ...)" takes the one with the most dedicated memory. A change restarts the processing. |
 | **Save diagnostics** | | Writes a text report (computer, GPU, camera and format, timings, settings) to `Pictures\KlarCam` and to the log. Useful for a bug report; it contains your computer name and the path of your settings, which you may remove before posting. |
-| **Activate** | | Stores the key pasted into the field (KLARCAM-...). |
-| **Buy a key (klarcam.com)** | | Opens the shop. |
-| **Remove key** | | Deletes the stored key. The trial does not start again. |
+| **klarcam.com** | | Under **Free beta**: opens klarcam.com. |
+| **Remove key** | | Next to "Licensed to ..." when a key from an earlier purchase is stored: deletes that key. |
 | **Reset all sliders to the defaults** | | Back to the app's defaults: the Stream look, Beard 1.00 with Detect the beard automatically on, the vectorscope on as an overlay (face skin only, skin quadrant, 2x), Auto frame off with Face height 0.41, A/B and the debug view off. Unlike the Look buttons, it also releases the room-light lock, so the side is measured anew. |
 | **Hide to tray on close** | on | Closing the window hides KlarCam to the tray and the camera keeps running. Quit from the tray icon's menu with **Quit KlarCam**. |
 | **Start hidden** | off | KlarCam starts in the tray, without its window. |
+| **Check for a newer version once a day** | on | 10 seconds after the start and then once a day, asks klarcam.com for the latest version and sends only the version number: no name, no address, no identifier. klarcam.com counts these questions per day. When there is a newer version, "KlarCam x.y.z is available" appears below with a **Download** button. When klarcam.com cannot be reached, nothing shows. |
 | **Start with Windows** | off | Starts KlarCam hidden in the tray when you sign in to Windows. |
 
 The Status section also shows what KlarCam runs on and how fast: "Running on",
 "Tracker", "Pipeline: CPU ... ms, GPU ... ms per frame", the GPU time per step, "Face:
 tracked" or "not found", "Loop: N frames/s", and where the settings file is. Under
-**License**: "Trial: N days left, everything works.", "Trial over: the camera frame
-goes out until a key is entered." or "Licensed to <e-mail> (KlarCam 1.x)". A problem
-with a key shows in red above that line.
+**Free beta**: "Free beta: everything works until 31 Dec 2027, no key needed." After
+that date: "This beta ended on 31 Dec 2027: the camera frame goes out. Get the
+current version.", and the preview shows "BETA ENDED" on the video. With a key from an
+earlier purchase, the heading reads **License** and the line "Licensed to <e-mail>
+(KlarCam 1.x)". A problem with a stored key shows in red above that line.
 
 ## How the controls work together
 
@@ -514,12 +540,15 @@ with a key shows in red above that line.
   makes stubble crisper.
 - **Background vs. you and Background falloff:** the falloff keeps the background
   change away from your head, where the silhouette's edge would show.
+- **Refine the edge at hands and arms** works away from your head; your head keeps
+  its own edge, where Background falloff helps.
 - **LUTs** come after the skin-tone correction, in the order contrast look, red,
-  yellow, custom, each on its own region.
+  yellow, custom, each on its own region. **Keep the skin hue under the looks** keeps
+  the face's hue under the contrast look and the film look.
 - **Auto frame** comes first, so everything else works on the framed picture.
 - **A/B** changes only the output; the vectorscope and the measurement keep running
   on the processed frame.
 - **Vectorscope and debug views** are part of the filter's output in OBS. In the app the
   vectorscope stays in the app, a debug view does not.
-- **One license key** unlocks the app and the filter in OBS; it is stored once in
-  `%APPDATA%\KlarCam`.
+- **The free beta** covers the app and the filter in OBS alike. A key from an earlier
+  purchase is stored once in `%APPDATA%\KlarCam` and works in both.

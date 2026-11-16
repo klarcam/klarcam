@@ -6,10 +6,12 @@ apps can use. Every control is explained in the [parameter reference](parameters
 
 ## 1. Install and start
 
-1. Run `KlarCam-Setup-0.4.0.exe`. It installs for your Windows user, no admin rights
+1. Run `KlarCam-Setup-0.5.0.exe`. It installs for your Windows user, no admin rights
    needed. If you use OBS Studio, tick **Install the filter for OBS Studio**: the app
    setup includes the filter and replaces a filter-only install (**KlarCam Filter**).
-2. Start **KlarCam** from the Start menu.
+2. Start **KlarCam** from the Start menu. Its window comes up at once with "KlarCam is
+   starting: loading the graphics and the face tracking." On some laptops the face
+   tracking needs about 15 seconds more; until then KlarCam finds no face.
 3. KlarCam opens your camera (the one you used last, or the first one it finds) and
    registers the virtual camera **KlarCam** for your Windows user. The **Virtual
    camera** section then shows "Registered for this user".
@@ -61,12 +63,16 @@ A look also sets Exposure, Face light and Background vs. you, so choose the look
 - **Far from the camera?** Tick **Auto frame (fill the frame with the face)** in the
   Framing section.
 
-## 6. License
+## 6. Free beta and newer versions
 
-The **Status** section at the bottom of the panel shows the license under
-**License**: "Trial: 14 days left, everything works." Paste your key into the field
-and click **Activate**; **Buy a key (klarcam.com)** opens the shop. The key also
-unlocks the filter in OBS.
+The **Status** section at the bottom of the panel reads under **Free beta**: "Free
+beta: everything works until 31 Dec 2027, no key needed." There is nothing to enter.
+With a key from an earlier purchase, the heading reads **License** and the line
+"Licensed to ...".
+
+**Check for a newer version once a day** in the same section is on by default: the
+app asks klarcam.com and sends only its version number. When there is a newer
+version, "KlarCam x.y.z is available" appears with a **Download** button.
 
 ## Next
 

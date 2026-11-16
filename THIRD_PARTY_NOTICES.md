@@ -31,9 +31,11 @@ or the KlarCam engine. License text: [licenses/Apache-2.0.txt](licenses/Apache-2
 
 Copyright (c) Google LLC. https://github.com/google-ai-edge/mediapipe
 
-KlarCam ships the MediaPipe BlazeFace (short range), Face Mesh (468 landmarks) and
-Selfie Segmentation models, converted from TFLite to ONNX without changing the
-weights, and uses MediaPipe's face mesh topology for the face regions. The license
+KlarCam ships the MediaPipe BlazeFace (short range), Face Mesh (468 landmarks),
+Selfie Segmentation and Selfie Multiclass Segmentation (256x256) models, converted
+from TFLite to ONNX without changing the weights, and uses MediaPipe's face mesh
+topology for the face regions. The multiclass model has an input scaling added in
+front and a reduction of its classes added behind; its weights are unchanged. The license
 text also ships with the models as `data\models\LICENSE.mediapipe.txt`. License text:
 [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt).
 

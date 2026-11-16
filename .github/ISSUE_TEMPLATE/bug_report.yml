@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. Issues are public: **never post your license key or your e-mail address.** The license line shows your e-mail after "Licensed to"; remove it before you paste. Questions about a purchase or a key go to hello@klarcam.com.
+        Thanks for reporting. Issues are public: **never post your license key or your e-mail address.** The license line shows your e-mail after "Licensed to"; remove it before you paste. Questions about an earlier purchase or a key go to hello@klarcam.com.
 
         The [troubleshooting page](https://github.com/klarcam/klarcam/blob/main/docs/troubleshooting.md) solves many problems and explains where to find the details asked for below.
   - type: dropdown
@@ -39,7 +39,7 @@ body:
     attributes:
       label: KlarCam version
       description: Windows Settings > Apps > Installed apps, or the OBS log line "[KlarCam] plugin loaded, version ...".
-      placeholder: "0.4.0"
+      placeholder: "0.5.0"
     validations:
       required: true
   - type: input

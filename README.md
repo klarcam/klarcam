@@ -6,6 +6,9 @@ key light computed from the 3D shape of your face, sets your exposure and the
 background's separately, and corrects skin tone on the vectorscope's skin line.
 Everything runs locally on your graphics card. Windows 10 and 11.
 
+**Free beta until 31 December 2027:** everything works, no key needed. See
+[Free beta](#free-beta).
+
 [Website](https://klarcam.com) ·
 [Download](#download) ·
 [OBS quick start](docs/quick-start-obs.md) ·
@@ -23,28 +26,34 @@ The same frame, once straight from the camera and once through KlarCam.
 ## What it does
 
 - **Skin, only skin.** A face tracker with 468 points finds your face. The smoothing
-  evens out the skin and leaves eyes, brows, lips and a beard alone. A share of the
-  finest texture always goes back in, so pores and stubble stay. No reshaping, no
-  bigger eyes, no make-up.
+  evens out the skin toward the surrounding skin and leaves eyes, brows, lips and a
+  beard alone. Its radius scales with the picture, so a setting looks the same at
+  720p and at 4K. A share of the finest texture always goes back in, so pores and
+  stubble stay. No reshaping, no bigger eyes, no make-up.
 - **Light.** A virtual key light shaped by the 3D form of your face. It goes to the
   side your room's light comes from, measured once and then locked, so it never
   jumps sides during a stream.
 - **Exposure.** Exposure for the whole frame, an optional automatic that holds your
   face at a target level, a soft face light like a lamp close to your face, and the
-  background (everything outside you) on its own slider.
+  background (everything outside you) on its own slider. The person detection knows
+  clothes, so shirts and ears get fewer bright halos, and around hands and arms the
+  background's edge follows the colors of the picture.
 - **Skin tone.** Corrections on a Rec.709 vectorscope with the skin tone line as the
-  reference: outliers move toward the line, the natural spread stays.
+  reference: outliers move toward the line, the natural spread stays, and the lips
+  follow the skin.
 - **Eyes and teeth.** Sharper eyes, brighter eye whites, catchlight removal, teeth
   whitening.
 - **Color.** Three bundled LUTs (reduce red skin, reduce yellow skin, contrast look)
   and your own `.cube` file, each on the face skin, the person or the whole frame,
-  plus a film look.
+  plus a film look. The contrast look and the film look leave your face's hue where
+  the skin tone correction put it.
 - **Looks.** Two built-in presets, Natural and Stream. The app adds three slots of
   your own.
 - **Measurable.** A built-in vectorscope, a measurement report of the live frame and
   debug views.
-- **Local.** Your GPU does all the work. No image leaves your computer, and the
-  license key is checked offline.
+- **Local.** Your GPU does all the work, and no image leaves your computer. The app
+  asks klarcam.com once a day whether there is a newer version and sends only its
+  version number; you can switch that off.
 
 ## Two ways to use it
 
@@ -52,18 +61,17 @@ The same frame, once straight from the camera and once through KlarCam.
 |---|---|---|
 | For | Zoom, Microsoft Teams, Google Meet in Chrome or Edge, and other apps that use a camera | Streaming and recording with OBS Studio |
 | How | The app reads your camera and sends the processed picture to the virtual camera **KlarCam**. Pick that camera in your call app. | Add the effect filter **KlarCam** to your camera source. |
-| Installer | `KlarCam-Setup-0.4.0.exe`, which can also install the filter for OBS Studio | `KlarCam-Filter-Setup-0.4.0.exe`, or the full setup |
+| Installer | `KlarCam-Setup-0.5.0.exe`, which can also install the filter for OBS Studio | `KlarCam-Filter-Setup-0.5.0.exe`, or the full setup |
 | Start here | [App quick start](docs/quick-start-app.md) | [OBS quick start](docs/quick-start-obs.md) |
 
-Both run the same processing with the same controls, and one license key covers
-both.
+Both run the same processing with the same controls.
 
 ## Download
 
 | File | Installs | Get it |
 |---|---|---|
-| `KlarCam-Setup-0.4.0.exe` (about 35 MB) | The app with the virtual camera, optionally the filter for OBS Studio | [GitHub release](https://github.com/klarcam/klarcam/releases/latest) or [klarcam.com](https://klarcam.com/download/KlarCam-Setup-0.4.0.exe) (the same file) |
-| `KlarCam-Filter-Setup-0.4.0.exe` (about 19 MB) | Only the filter for OBS Studio | [GitHub release](https://github.com/klarcam/klarcam/releases/latest) |
+| `KlarCam-Setup-0.5.0.exe` (about 64 MB) | The app with the virtual camera, optionally the filter for OBS Studio | [GitHub release](https://github.com/klarcam/klarcam/releases/latest) or [klarcam.com](https://klarcam.com/download/KlarCam-Setup-0.5.0.exe) (the same file) |
+| `KlarCam-Filter-Setup-0.5.0.exe` (about 33 MB) | Only the filter for OBS Studio | [GitHub release](https://github.com/klarcam/klarcam/releases/latest) |
 
 Install one of the two: the app setup already includes the filter for OBS Studio, and
 the filter setup does not install while the KlarCam app is installed.
@@ -72,7 +80,7 @@ The release notes list the SHA-256 of each file. To check a download, run this i
 PowerShell in your Downloads folder and compare the result:
 
 ```powershell
-Get-FileHash .\KlarCam-Setup-0.4.0.exe
+Get-FileHash .\KlarCam-Setup-0.5.0.exe
 ```
 
 The installers are not code-signed yet. Windows SmartScreen may therefore show
@@ -95,7 +103,7 @@ button. Check the SHA-256 first.
 
 ### The app, with the virtual camera
 
-1. Run `KlarCam-Setup-0.4.0.exe`. It installs KlarCam for your Windows user in
+1. Run `KlarCam-Setup-0.5.0.exe`. It installs KlarCam for your Windows user in
    `%LOCALAPPDATA%\Programs\KlarCam`.
 2. If OBS Studio is installed, the setup offers **Install the filter for OBS Studio
    (OBS 33 or newer; close OBS first)**. Close OBS before you go on. With that box
@@ -109,7 +117,7 @@ button. Check the SHA-256 first.
 ### Only the filter for OBS Studio
 
 1. Close OBS Studio.
-2. Run `KlarCam-Filter-Setup-0.4.0.exe`. It installs the filter to
+2. Run `KlarCam-Filter-Setup-0.5.0.exe`. It installs the filter to
    `%ProgramData%\obs-studio\plugins\klarcam`, and nothing else: no app, no virtual
    camera. OBS Studio must be installed.
 3. Start OBS and add the filter to your camera: [OBS quick start](docs/quick-start-obs.md).
@@ -121,29 +129,31 @@ OBS Studio ticked: it replaces **KlarCam Filter**. To go the other way, uninstal
 ### Update
 
 Close OBS and run the new setup of the kind you have: it installs over the old
-version. Your scenes keep their KlarCam filters and settings, and your key stays.
+version. Your scenes keep their KlarCam filters and settings, and a stored license
+key stays.
+
+The app looks for a newer version 10 seconds after it starts and then once a day. It
+asks klarcam.com and sends only its version number: no name, no address, no
+identifier. When there is a newer version, its **Status** section shows "KlarCam
+x.y.z is available" with a **Download** button. To switch the question off, untick
+**Check for a newer version once a day** in **Status**. klarcam.com counts these
+questions per day; see its [privacy policy](https://klarcam.com/privacy). The filter
+in OBS does not ask.
 
 ### Uninstall
 
 Windows Settings > Apps > Installed apps, then **KlarCam** (the app setup) or
-**KlarCam Filter** (the filter setup) > Uninstall. Your settings and your license key
-in `%APPDATA%\KlarCam` stay, so a later install picks them up.
+**KlarCam Filter** (the filter setup) > Uninstall. Your settings in
+`%APPDATA%\KlarCam` stay, with a license key if one is stored, so a later install
+picks them up.
 
-## Trial and license
+## Free beta
 
-- **Trial:** everything works for 14 days from the first start. The trial runs once:
-  reinstalling, updating, a new major version or removing a key do not restart it.
-  After that, the camera picture passes through unchanged until you enter a key.
-- **Buy:** a one-time purchase at [klarcam.com](https://klarcam.com), €49, VAT
-  included where applicable. No subscription. Payment runs through Stripe; the
-  seller is Stripe's merchant of record "Sold through Link".
-- **What a key covers:** the app and the filter in OBS for KlarCam 1, that is every
-  0.x and 1.x release, with no time limit. A later major version (2.0 and up) is a
-  separate purchase at the regular price; there is no upgrade discount.
-- **Enter the key:** in the app under **Status > License**: paste it and click
-  **Activate**. In OBS: the filter's **License key** field. The key is stored in
-  `%APPDATA%\KlarCam` and works for both.
-- **Lost your key?** [klarcam.com/key](https://klarcam.com/key) sends it again.
+- **Free until 31 December 2027.** KlarCam is a free beta: the app and the filter for
+  OBS Studio work fully, with no key and no trial. They have no key field.
+- **After 31 December 2027** this version passes the camera picture through unchanged
+  and says so. Get the current version at [klarcam.com](https://klarcam.com).
+- **A license key from an earlier purchase** keeps working as before.
 - **Terms:** [klarcam.com/terms](https://klarcam.com/terms). The English version is
   binding.
 
@@ -160,7 +170,7 @@ in `%APPDATA%\KlarCam` stay, so a later install picks them up.
   The forms ask for what helps: Windows version, GPU and driver, OBS version, KlarCam
   version and the status lines.
 - Issues are public. **Never post your license key or your e-mail address.**
-- Questions about a purchase, an invoice or your key: hello@klarcam.com.
+- Questions about an earlier purchase, an invoice or a key: hello@klarcam.com.
 - No GitHub account? Use the form at [klarcam.com/feedback](https://klarcam.com/feedback).
 
 ## About this repository

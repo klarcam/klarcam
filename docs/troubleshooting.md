@@ -10,8 +10,7 @@ Contents:
 [KlarCam is missing in OBS](#klarcam-is-missing-from-the-filter-list-in-obs) ·
 [The KlarCam engine](#the-klarcam-engine-filter-in-obs) ·
 [Virtual camera not listed](#the-virtual-camera-klarcam-is-not-listed) ·
-[Trial over](#trial-over) ·
-[Key rejected](#a-key-is-rejected) ·
+[Free beta](#the-free-beta) ·
 [Picture problems](#picture-problems) ·
 [Where KlarCam keeps things](#where-klarcam-keeps-things) ·
 [Collecting the details](#collecting-the-details-for-a-report)
@@ -20,15 +19,17 @@ Contents:
 
 Check these in order:
 
-1. **The trial is over and no key is stored.** The app's Status > License reads
-   "Trial over: the camera frame goes out until a key is entered."; in OBS, the filter's
-   license line reads "Trial over: the filter passes the video through until a key is
-   entered (klarcam.com)." See [Trial over](#trial-over).
+1. **The beta has ended (after 31 Dec 2027) and no key is stored.** The app shows
+   "BETA ENDED" on the video; in OBS, the filter's license line reads "This beta ended
+   on 31 Dec 2027: the filter passes the video through. Get the current version at
+   klarcam.com." See [The free beta](#the-free-beta).
 2. **A/B is on.** App: **Output** is set to **Original** (the **B** key switches). OBS:
    **A/B: show the original** is ticked.
 3. **No face is found.** Most of KlarCam acts on the face. The app's Status shows
    "Face: tracked" or "Face: not found". Face the camera with your face lit; check
-   the tracking with **Debug view > Show face landmarks**.
+   the tracking with **Debug view > Show face landmarks**. Right after the app starts,
+   the face tracking may still be loading: on some laptops that takes about 15
+   seconds.
 4. **The KlarCam engine is not running (filter in OBS).** For a second or two after
    OBS starts, and while a second KlarCam filter is added, the video passes through
    while the engine loads. If it stays unfiltered, see
@@ -87,7 +88,7 @@ If the tracker line reports another error, copy it into a bug report.
    OBS is installed. The filter setup does not install while the KlarCam app is
    installed: the app setup includes the filter, so run it again and tick the filter.
 5. **OBS's log:** **Help > Log Files > View Current Log**, search for `[KlarCam]`. The
-   line `[KlarCam] plugin loaded, version 0.4.0 (filter host; the KlarCam engine starts
+   line `[KlarCam] plugin loaded, version 0.5.0 (filter host; the KlarCam engine starts
    with the first filter)` means OBS found the filter.
 
 ## The KlarCam engine (filter in OBS)
@@ -146,38 +147,19 @@ in the tray).
 **A new output size does not arrive:** apps take a new **Output size** only when they
 open the camera again. Switch the camera off and on in the call app, or restart it.
 
-## Trial over
+## The free beta
 
-- Everything works for 14 days from the first start. After that, the camera picture
-  passes through unchanged until a key is entered.
-- The trial runs once. Reinstalling, updating, a new major version or removing a key
-  do not restart it.
-- Buy a key at [klarcam.com](https://klarcam.com). It appears on the page after the
-  payment and arrives by e-mail.
-- Enter it in the app under **Status > License** (paste, **Activate**) or in the
-  filter's **License key** field in OBS. One key unlocks both.
-- Lost the key? [klarcam.com/key](https://klarcam.com/key) sends it again to the
-  purchase e-mail.
+- Until 31 December 2027 everything works without a key, in the app and in the filter
+  for OBS Studio. Neither has a key field.
+- After that date this version passes the camera picture through unchanged. The app
+  shows "BETA ENDED" on the video, and the filter's license line says that the beta
+  ended. Install the current version from [klarcam.com](https://klarcam.com).
+- A license key from an earlier purchase keeps working. If a stored key no longer
+  passes, the app shows the reason in red under **Status**, and the filter shows it in
+  brackets on its license line.
 
-## A key is rejected
-
-The app shows the reason in red under **Status > License**; the filter in OBS shows it
-on the license line above the **License key** field.
-
-| Message | What it means | What to do |
-|---|---|---|
-| `not a KlarCam key (it starts with KLARCAM-)` | The text does not start with `KLARCAM-`. | Copy the whole key, including `KLARCAM-`. |
-| `incomplete key` | The key is cut off. | Copy it again, completely. |
-| `damaged key (copy it completely)` | Characters are missing or changed. | Copy it again from the e-mail or the page, without spaces or line breaks in between. |
-| `the key's signature is not valid` | The key was changed or does not come from klarcam.com. | Copy it again. If the message stays, write to hello@klarcam.com. |
-| `unknown key version` | The key is newer than this KlarCam. | Install the current KlarCam. |
-| `this key covers KlarCam 1.x; KlarCam 2 is a separate purchase (klarcam.com)` | A key bought for KlarCam 1 in a later major version. | KlarCam 2 is a separate purchase at the regular price. Your 1.x key keeps working with KlarCam 1.x releases. |
-| `the key names no owner` | The key carries no owner. | Write to hello@klarcam.com. |
-| `stored key rejected: <reason>` | The key stored earlier no longer passes, for the reason given (for example after installing a new major version). | As for the reason given. |
-| `cannot write <folder>\license.key` | The key is valid, but KlarCam cannot save it. | Check that `%APPDATA%\KlarCam` is writable (security software can block it), then try again. |
-
-Questions about a key or a purchase go to hello@klarcam.com, never into a public
-issue.
+Questions about an earlier purchase or a key go to hello@klarcam.com, never into a
+public issue.
 
 ## Picture problems
 
@@ -189,9 +171,14 @@ issue.
   falloff**, and light the wall for the rest. To separate yourself from the wall
   without an edge, lift your face with **Face light (EV)** instead of darkening the
   room.
-- **Arms or shoulders flicker at the edge with a dark background.** That is the limit
-  of the person detection, most visible with a white shirt against a strongly
-  darkened wall. Use a smaller **Background vs. you (EV)** value.
+- **A bright seam around hands, arms or shoulders with a dark background.** Keep
+  **Refine the edge at hands and arms** on (the default): away from your head, the
+  edge then follows the colors of the picture, and the wall between spread fingers
+  and around a moving hand gets the background's level. Two limits remain: a hand
+  over your head itself (the ear, the hair or the face) keeps the person detection's
+  edge, and an outline with little color contrast to the wall, such as a white shirt
+  against a bright wall, stays at the limit of the person detection. There, use a
+  smaller **Background vs. you (EV)** value.
 - **The face looks flat or waxy.** Lower **Smoothing** and compare with A/B.
 - **Stubble looks too crisp.** Lower **Sharpen (edges)**. The beard detection already
   keeps stubble out of the smoothing; check it with **Debug view > Show smoothing
@@ -213,6 +200,12 @@ issue.
 - **Low frame rate.** The app's Status shows the GPU time per frame ("Pipeline") and
   the frame rate ("Loop"). The vectorscope costs GPU time: switch it off on a slow
   machine. Then send a report with **Save diagnostics**.
+- **The edge around you got coarser on a slow graphics card.** KlarCam separates you
+  from the background with MediaPipe's Selfie Multiclass model. When the graphics
+  card is too slow for it, KlarCam switches to the simpler Selfie Segmentation model
+  for the rest of the session by itself, and the log has a line starting with
+  `tracker: the multiclass segmentation`. Where the log is: see
+  [The graphics card is not supported or not found](#the-graphics-card-is-not-supported-or-not-found).
 
 ## Where KlarCam keeps things
 
@@ -221,7 +214,7 @@ issue.
 | The app | `%LOCALAPPDATA%\Programs\KlarCam` |
 | The filter for OBS Studio | `%ProgramData%\obs-studio\plugins\klarcam`, the KlarCam engine in its `engine` folder |
 | The filter setup's uninstaller | `%LOCALAPPDATA%\Programs\KlarCam Filter` |
-| App settings, the app's log, your license key | `%APPDATA%\KlarCam` |
+| App settings, the app's log, a stored license key | `%APPDATA%\KlarCam` |
 | Filter settings in OBS | In your OBS scene collection, with the camera source |
 | Snapshots, recordings, diagnostics reports | `Pictures\KlarCam` |
 | Third-party license texts | `licenses` next to the app and next to the filter for OBS Studio |
@@ -229,7 +222,7 @@ issue.
 
 Uninstalling (Windows Settings > Apps > Installed apps: **KlarCam** for the app setup,
 **KlarCam Filter** for the filter setup) removes the program and the filter but keeps
-`%APPDATA%\KlarCam`, so your settings and your key survive a reinstall.
+`%APPDATA%\KlarCam`, so your settings, and a stored key, survive a reinstall.
 
 ## Collecting the details for a report
 

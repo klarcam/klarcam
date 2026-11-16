@@ -6,8 +6,8 @@ detail in the [parameter reference](parameters.md).
 ## 1. Install
 
 1. Close OBS Studio.
-2. Run `KlarCam-Filter-Setup-0.4.0.exe` (installs only the filter), or
-   `KlarCam-Setup-0.4.0.exe` with **Install the filter for OBS Studio** ticked if you
+2. Run `KlarCam-Filter-Setup-0.5.0.exe` (installs only the filter), or
+   `KlarCam-Setup-0.5.0.exe` with **Install the filter for OBS Studio** ticked if you
    also want the app with its virtual camera.
 3. KlarCam needs OBS Studio 33 or newer. **Help > About** in OBS shows your version.
 
@@ -31,22 +31,17 @@ The filter's settings belong to this source and are saved with your scene
 collection. To use the same settings on another source, right-click the source and
 use **Copy Filters**, then **Paste Filters** on the other source.
 
-## 3. Trial or key
+## 3. Free beta
 
-At the top of the filter's properties, a line shows the license state:
+KlarCam is a free beta until 31 December 2027: everything works, and no key is
+needed. At the top of the filter's properties, a line says so:
 
-- `Trial: 14 days left, then the filter passes the video through. One-time purchase at klarcam.com`
-- `Licensed to <your e-mail> (KlarCam 1.x)` once a key is stored
+- `Free beta: everything works until 31 Dec 2027. Newer versions at klarcam.com.`
+- `Licensed to <your e-mail> (KlarCam 1.x)` if a key from an earlier purchase is
+  stored
 
 While the engine is still starting, the line shows the engine's state instead; close
 and reopen the properties a moment later.
-
-To enter a key, paste it into **License key**. The line changes to "Licensed to ..."
-and the field disappears. A key entered in the KlarCam app works in OBS as well
-(OBS notices it within about ten seconds), and the other way round.
-
-Buy a key at [klarcam.com](https://klarcam.com). After the trial, the filter passes
-the camera picture through unchanged until a key is entered.
 
 ## 4. Starting values
 
