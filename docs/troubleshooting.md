@@ -153,7 +153,7 @@ open the camera again. Switch the camera off and on in the call app, or restart 
   for OBS Studio. Neither has a key field.
 - After that date this version passes the camera picture through unchanged. The app
   shows "BETA ENDED" on the video, and the filter's license line says that the beta
-  ended. Install the current version from [klarcam.com](https://klarcam.com).
+  ended.
 - License keys bought earlier stay valid on the terms under which they were bought,
   and the app shows them as licensed. [klarcam.com/key](https://klarcam.com/key) sends
   a lost key again. If a stored key no longer passes, the app shows the reason in red

@@ -137,8 +137,8 @@ asks klarcam.com and sends only its version number and the user agent "KlarCam":
 name, no address, no identifier. When there is a newer version, its **Status** section
 shows "KlarCam x.y.z is available" with a **Download** button. To switch the question
 off, untick **Check for a newer version once a day** in **Status**. klarcam.com counts
-these questions per day and version; its [privacy policy](https://klarcam.com/privacy)
-has the details. The filter in OBS does not ask.
+these questions per day and version; its
+[privacy policy](https://klarcam.com/privacy#version-question) has the details. The filter in OBS does not ask.
 
 ### Uninstall
 
@@ -153,7 +153,7 @@ picks them up.
   OBS Studio can be used in full, free of charge, with no key and no sign-up. They
   have no key field.
 - **After 31 December 2027** this version passes the camera picture through unchanged
-  and says so. Get the current version at [klarcam.com](https://klarcam.com).
+  and says so.
 - **License keys bought earlier** stay valid on the terms under which they were
   bought, and the app shows them as licensed. [klarcam.com/key](https://klarcam.com/key)
   sends a lost key again.
