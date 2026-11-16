@@ -6,7 +6,7 @@ key light computed from the 3D shape of your face, sets your exposure and the
 background's separately, and corrects skin tone on the vectorscope's skin line.
 Everything runs locally on your graphics card. Windows 10 and 11.
 
-**Free beta until 31 December 2027:** everything works, no key needed. See
+**Free beta until 31 December 2027:** everything works, no key, no sign-up. See
 [Free beta](#free-beta).
 
 [Website](https://klarcam.com) ·
@@ -71,7 +71,7 @@ Both run the same processing with the same controls.
 | File | Installs | Get it |
 |---|---|---|
 | `KlarCam-Setup-0.5.0.exe` (about 64 MB) | The app with the virtual camera, optionally the filter for OBS Studio | [GitHub release](https://github.com/klarcam/klarcam/releases/latest) or [klarcam.com](https://klarcam.com/download/KlarCam-Setup-0.5.0.exe) (the same file) |
-| `KlarCam-Filter-Setup-0.5.0.exe` (about 33 MB) | Only the filter for OBS Studio | [GitHub release](https://github.com/klarcam/klarcam/releases/latest) |
+| `KlarCam-Filter-Setup-0.5.0.exe` (about 33 MB) | Only the filter for OBS Studio | [GitHub release](https://github.com/klarcam/klarcam/releases/latest) or [klarcam.com](https://klarcam.com/download/KlarCam-Filter-Setup-0.5.0.exe) (the same file) |
 
 Install one of the two: the app setup already includes the filter for OBS Studio, and
 the filter setup does not install while the KlarCam app is installed.
@@ -133,12 +133,12 @@ version. Your scenes keep their KlarCam filters and settings, and a stored licen
 key stays.
 
 The app looks for a newer version 10 seconds after it starts and then once a day. It
-asks klarcam.com and sends only its version number: no name, no address, no
-identifier. When there is a newer version, its **Status** section shows "KlarCam
-x.y.z is available" with a **Download** button. To switch the question off, untick
-**Check for a newer version once a day** in **Status**. klarcam.com counts these
-questions per day; see its [privacy policy](https://klarcam.com/privacy). The filter
-in OBS does not ask.
+asks klarcam.com and sends only its version number and the user agent "KlarCam": no
+name, no address, no identifier. When there is a newer version, its **Status** section
+shows "KlarCam x.y.z is available" with a **Download** button. To switch the question
+off, untick **Check for a newer version once a day** in **Status**. klarcam.com counts
+these questions per day and version; its [privacy policy](https://klarcam.com/privacy)
+has the details. The filter in OBS does not ask.
 
 ### Uninstall
 
@@ -150,10 +150,13 @@ picks them up.
 ## Free beta
 
 - **Free until 31 December 2027.** KlarCam is a free beta: the app and the filter for
-  OBS Studio work fully, with no key and no trial. They have no key field.
+  OBS Studio can be used in full, free of charge, with no key and no sign-up. They
+  have no key field.
 - **After 31 December 2027** this version passes the camera picture through unchanged
   and says so. Get the current version at [klarcam.com](https://klarcam.com).
-- **A license key from an earlier purchase** keeps working as before.
+- **License keys bought earlier** stay valid on the terms under which they were
+  bought, and the app shows them as licensed. [klarcam.com/key](https://klarcam.com/key)
+  sends a lost key again.
 - **Terms:** [klarcam.com/terms](https://klarcam.com/terms). The English version is
   binding.
 
