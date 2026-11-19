@@ -32,7 +32,8 @@ The same frame, once straight from the camera and once through KlarCam.
   stubble stay. No reshaping, no bigger eyes, no make-up.
 - **Light.** A virtual key light shaped by the 3D form of your face. It goes to the
   side your room's light comes from, measured once and then locked, so it never
-  jumps sides during a stream.
+  jumps sides during a stream. In the app, an optional side light gives the cheek on
+  the shadow side its own light.
 - **Exposure.** Exposure for the whole frame, an optional automatic that holds your
   face at a target level, a soft face light like a lamp close to your face, and the
   background (everything outside you) on its own slider. The person detection knows

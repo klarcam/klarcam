@@ -33,7 +33,8 @@ Contents:
 
 **Order of processing.** KlarCam works on each frame in this order: auto frame, face
 tracking, noise reduction, exposure, face light and background, smoothing and
-sharpening, key light, skin tone, color LUTs, eyes and teeth, film look. The vectorscope and the
+sharpening, key light (in the app also the side light), skin tone, color LUTs, eyes and
+teeth, film look. The vectorscope and the
 measurement read the result. A control further down the list works on what the
 earlier ones left.
 
@@ -415,7 +416,8 @@ different and what only the app has.
 | **Match set N** (named after the chosen set) / **Stop** | For the measurement protocol: a few seconds of small steps on Exposure (face p90; with the automatic on, Face target is set to the set's middle instead), Background vs. you (wall p50, keeping the distance between face and wall), Key light strength (key to shadow cheek ratio) and Pull to skin line (skin hue), from the live measurement of the output, until everything sits in the set's bands. Then it says what it could not reach. Choose the set in the Measurement section and put the wall box on bare wall first. |
 
 Like a preset in OBS, a look leaves the beard settings, Framing, the measured
-room-light side, A/B, the vectorscope and the measurement as they are.
+room-light side, A/B, the vectorscope and the measurement as they are, and also the
+[side light](#side-light-shadow-side).
 
 ### Camera
 
@@ -454,8 +456,27 @@ The same controls as in OBS, with these differences:
 | Room light status | "Room light: measuring (...)" also shows the measured value. **Swap side** appears once the side is locked. |
 | Spread (beyond the face) | **Spread beyond the face** |
 | Eye brightening (whites) | **Eye brightening** |
+| (none) | **Side light (shadow side)** at the end of Lighting, only in the app: see [Side light](#side-light-shadow-side). |
 
 The Eyes and teeth section starts collapsed.
+
+### Side light (shadow side)
+
+Only in the app, at the end of its Lighting section: a second light on your shadow
+side, a soft stripe on the side of the cheek from the temple to the jaw. It gives the
+side of the face its own light and more shape; the shadow side as a whole gets a
+little lighter. Hair, ears and hands get none. It goes to the side opposite the key
+light: with **Follow the room's light (side)** on, opposite the side KlarCam measured
+and locked, also while **Key light strength** is 0.
+
+| Control | Range | Default | What it changes |
+|---|---|---|---|
+| **Side light** | 0 to 1 | 0 | Strength of the side light. 0 = off. |
+| **Side light width** | 0 to 1 | 0.30 | From a narrow stripe (0) to a broad one (1). |
+| **Side light position** | 0 to 1 | 0.40 | Where the stripe sits on the shadow side: toward the nose (0) or back at the outline of the face (1). |
+
+A look (Natural, Stream or one of your own) leaves the side light as it is; **Reset
+all sliders to the defaults** switches it off.
 
 ### Look
 
@@ -520,8 +541,8 @@ earlier purchase, the heading reads **License** and the line "Licensed to <e-mai
 
 - **Presets and looks** overwrite the look controls, Exposure, Face light and
   Background vs. you included. They keep Framing, the beard settings, the room-light
-  side, A/B, the vectorscope and the measurement. Choose the look first, then set the
-  levels.
+  side, A/B, the vectorscope and the measurement, and in the app the side light.
+  Choose the look first, then set the levels.
 - **Exposure (EV) and the automatic:** the automatic starts from the slider's value
   and then holds the face at the target alone; the slider is hidden meanwhile.
   Switching the automatic off moves the level it reached into the slider.
@@ -530,6 +551,8 @@ earlier purchase, the heading reads **License** and the line "Licensed to <e-mai
 - **Camera exposure and KlarCam's automatic:** use one of them, never both.
 - **Light direction and Follow the room's light:** with the automatic on, the
   slider sets only how far to the side; off, its sign also sets the side.
+- **Side light and key light** (app): the side light goes to the side opposite the key
+  light, the side the key leaves darker.
 - **Skin band:** moves the vectorscope's sector, the target of Correction to skin
   line and Pull to skin line, and the measurement report's judgement together.
 - **Correction to skin line and Tolerance:** how hard, and how wide the untouched

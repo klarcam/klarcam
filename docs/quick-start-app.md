@@ -60,6 +60,9 @@ A look also sets Exposure, Face light and Background vs. you, so choose the look
   out over **Face light reach**.
 - **Lighting > Background vs. you (EV):** stay within about half a stop (-0.5 to
   +0.5) and light the wall for the rest.
+- **Lighting > Side light (shadow side):** off by default. It puts a soft stripe of
+  light on the side of the cheek on the shadow side, for more shape; **Side light
+  width** and **Side light position** move and widen it.
 - **Far from the camera?** Tick **Auto frame (fill the frame with the face)** in the
   Framing section.
 
