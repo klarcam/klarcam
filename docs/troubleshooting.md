@@ -19,7 +19,7 @@ Contents:
 
 Check these in order:
 
-1. **The beta has ended (after 31 Dec 2027) and no key is stored.** The app shows
+1. **The beta has ended (after 31 Dec 2027).** The app shows
    "BETA ENDED" on the video; in OBS, the filter's license line reads "This beta ended
    on 31 Dec 2027: the filter passes the video through. Get the current version at
    klarcam.com." See [The free beta](#the-free-beta).
@@ -154,9 +154,6 @@ open the camera again. Switch the camera off and on in the call app, or restart 
 - After that date this version passes the camera picture through unchanged. The app
   shows "BETA ENDED" on the video, and the filter's license line says that the beta
   ended.
-- A license key from an earlier version stays stored, and the app shows it as
-  "Licensed to ...". If a stored key no longer passes, the app shows the reason in red
-  under **Status**, and the filter shows it in brackets on its license line.
 
 ## Picture problems
 
@@ -211,7 +208,7 @@ open the camera again. Switch the camera off and on in the call app, or restart 
 | The app | `%LOCALAPPDATA%\Programs\KlarCam` |
 | The filter for OBS Studio | `%ProgramData%\obs-studio\plugins\klarcam`, the KlarCam engine in its `engine` folder |
 | The filter setup's uninstaller | `%LOCALAPPDATA%\Programs\KlarCam Filter` |
-| App settings, the app's log, a stored license key | `%APPDATA%\KlarCam` |
+| App settings and the app's log | `%APPDATA%\KlarCam` |
 | Filter settings in OBS | In your OBS scene collection, with the camera source |
 | Snapshots, recordings, diagnostics reports | `Pictures\KlarCam` |
 | Third-party license texts | `licenses` next to the app and next to the filter for OBS Studio |
@@ -219,7 +216,7 @@ open the camera again. Switch the camera off and on in the call app, or restart 
 
 Uninstalling (Windows Settings > Apps > Installed apps: **KlarCam** for the app setup,
 **KlarCam Filter** for the filter setup) removes the program and the filter but keeps
-`%APPDATA%\KlarCam`, so your settings, and a stored key, survive a reinstall.
+`%APPDATA%\KlarCam`, so your settings survive a reinstall.
 
 ## Collecting the details for a report
 
@@ -237,5 +234,4 @@ The bug report form asks for:
   engine, Face tracker, Pipeline) and the lines starting with `[KlarCam]` from **Help >
   Log Files > View Current Log**.
 
-Before posting, remove your e-mail address (the license line shows it after "Licensed
-to") and, if you like, your computer name and Windows user name.
+Before posting, you may remove your computer name and Windows user name.

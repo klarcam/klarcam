@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. Issues are public: **never post your license key or your e-mail address.** The license line shows your e-mail after "Licensed to"; remove it before you paste.
+        Thanks for reporting. Issues are public: **never post your license key or your e-mail address.**
 
         The [troubleshooting page](https://github.com/klarcam/klarcam/blob/main/docs/troubleshooting.md) solves many problems and explains where to find the details asked for below.
   - type: dropdown
@@ -77,7 +77,6 @@ body:
       description: |
         App: the lines of the Status section (Running on, Tracker, Pipeline, Face, Loop), or better the text of Status > Save diagnostics (the file is in Pictures\KlarCam; you may remove the computer name and your Windows user name).
         OBS: the filter's Diagnostics group (KlarCam engine, Face tracker, Pipeline) and the lines starting with [KlarCam] from Help > Log Files > View Current Log.
-        Leave out the license line's e-mail address.
       render: text
     validations:
       required: true

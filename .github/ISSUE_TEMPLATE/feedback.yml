@@ -1,5 +1,6 @@
 name: Feedback
 description: How KlarCam works for you, what you like and what gets in the way.
+labels: ["feedback"]
 body:
   - type: markdown
     attributes:

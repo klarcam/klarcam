@@ -36,9 +36,7 @@ use **Copy Filters**, then **Paste Filters** on the other source.
 KlarCam is a free beta until 31 December 2027: everything works, and no key is
 needed. At the top of the filter's properties, a line says so:
 
-- `Free beta: everything works until 31 Dec 2027. Newer versions at klarcam.com.`
-- `Licensed to <your e-mail> (KlarCam 1.x)` if a license key from an earlier version
-  is stored
+`Free beta: everything works until 31 Dec 2027. Newer versions at klarcam.com.`
 
 While the engine is still starting, the line shows the engine's state instead; close
 and reopen the properties a moment later.

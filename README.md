@@ -130,8 +130,7 @@ OBS Studio ticked: it replaces **KlarCam Filter**. To go the other way, uninstal
 ### Update
 
 Close OBS and run the new setup of the kind you have: it installs over the old
-version. Your scenes keep their KlarCam filters and settings, and a stored license
-key stays.
+version. Your scenes keep their KlarCam filters and settings.
 
 The app looks for a newer version 10 seconds after it starts and then once a day. It
 asks klarcam.com and sends only its version number and the user agent "KlarCam": no
@@ -145,8 +144,7 @@ these questions per day and version; its
 
 Windows Settings > Apps > Installed apps, then **KlarCam** (the app setup) or
 **KlarCam Filter** (the filter setup) > Uninstall. Your settings in
-`%APPDATA%\KlarCam` stay, with a license key if one is stored, so a later install
-picks them up.
+`%APPDATA%\KlarCam` stay, so a later install picks them up.
 
 ## Free beta
 
