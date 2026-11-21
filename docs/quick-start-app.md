@@ -70,8 +70,8 @@ A look also sets Exposure, Face light and Background vs. you, so choose the look
 
 The **Status** section at the bottom of the panel reads under **Free beta**: "Free
 beta: everything works until 31 Dec 2027, no key needed." There is nothing to enter.
-With a key from an earlier purchase, the heading reads **License** and the line
-"Licensed to ...".
+With a license key from an earlier version, the heading reads **License** and the
+line "Licensed to ...".
 
 **Check for a newer version once a day** in the same section is on by default: the
 app asks klarcam.com and sends only its version number. When there is a newer

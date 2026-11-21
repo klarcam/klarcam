@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Issues are public: **never post your license key or your e-mail address.** Questions about an earlier purchase, an invoice or a key go to hello@klarcam.com.
+        Issues are public: **never post your license key or your e-mail address.**
 
         Many answers are in the [parameter reference](https://github.com/klarcam/klarcam/blob/main/docs/parameters.md) and on the [troubleshooting page](https://github.com/klarcam/klarcam/blob/main/docs/troubleshooting.md).
   - type: textarea

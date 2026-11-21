@@ -155,9 +155,6 @@ picks them up.
   have no key field.
 - **After 31 December 2027** this version passes the camera picture through unchanged
   and says so.
-- **License keys bought earlier** stay valid on the terms under which they were
-  bought, and the app shows them as licensed. [klarcam.com/key](https://klarcam.com/key)
-  sends a lost key again.
 - **Terms:** [klarcam.com/terms](https://klarcam.com/terms). The English version is
   binding.
 
@@ -170,12 +167,15 @@ picks them up.
 
 ## Feedback and support
 
-- Found a bug, missing a feature, or have a question? [Open an issue](https://github.com/klarcam/klarcam/issues/new/choose).
-  The forms ask for what helps: Windows version, GPU and driver, OBS version, KlarCam
-  version and the status lines.
+Feedback, bug reports, ideas and questions go through this repository's
+[issues](https://github.com/klarcam/klarcam/issues/new/choose). Opening one needs a
+GitHub account, which is free.
+
+- Choose a form: **Bug report**, **Feature request**, **Feedback** or **Question**.
+  The bug report asks for what helps: Windows version, GPU and driver, OBS version,
+  KlarCam version and the status lines.
 - Issues are public. **Never post your license key or your e-mail address.**
-- Questions about an earlier purchase, an invoice or a key: hello@klarcam.com.
-- No GitHub account? Use the form at [klarcam.com/feedback](https://klarcam.com/feedback).
+- A security problem does not belong in a public issue: see [SECURITY.md](SECURITY.md).
 
 ## About this repository
 

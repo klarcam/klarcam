@@ -121,7 +121,7 @@ The line below **Preset** shows the state of the free beta:
 
 - `Free beta: everything works until 31 Dec 2027. Newer versions at klarcam.com.`
 - `This beta ended on 31 Dec 2027: the filter passes the video through. Get the current version at klarcam.com.`
-- `Licensed to <e-mail> (KlarCam 1.x)` when a key from an earlier purchase is stored
+- `Licensed to <e-mail> (KlarCam 1.x)` when a license key from an earlier version is stored
 
 The beta needs no key, and the filter has no key field. While the KlarCam engine is
 still starting, the line shows the engine's state instead, as in
@@ -521,7 +521,7 @@ updates live.
 | **GPU** | Automatic | Which graphics card runs KlarCam. "Automatic (most memory: ...)" takes the one with the most dedicated memory. A change restarts the processing. |
 | **Save diagnostics** | | Writes a text report (computer, GPU, camera and format, timings, settings) to `Pictures\KlarCam` and to the log. Useful for a bug report; it contains your computer name and the path of your settings, which you may remove before posting. |
 | **klarcam.com** | | Under **Free beta**: opens klarcam.com. |
-| **Remove key** | | Next to "Licensed to ..." when a key from an earlier purchase is stored: deletes that key. |
+| **Remove key** | | Next to "Licensed to ..." when a license key from an earlier version is stored: deletes that key. |
 | **Reset all sliders to the defaults** | | Back to the app's defaults: the Stream look, Beard 1.00 with Detect the beard automatically on, the vectorscope on as an overlay (face skin only, skin quadrant, 2x), Auto frame off with Face height 0.41, A/B and the debug view off. Unlike the Look buttons, it also releases the room-light lock, so the side is measured anew. |
 | **Hide to tray on close** | on | Closing the window hides KlarCam to the tray and the camera keeps running. Quit from the tray icon's menu with **Quit KlarCam**. |
 | **Start hidden** | off | KlarCam starts in the tray, without its window. |
@@ -533,9 +533,9 @@ The Status section also shows what KlarCam runs on and how fast: "Running on",
 tracked" or "not found", "Loop: N frames/s", and where the settings file is. Under
 **Free beta**: "Free beta: everything works until 31 Dec 2027, no key needed." After
 that date: "This beta ended on 31 Dec 2027: the camera frame goes out. Get the
-current version.", and the preview shows "BETA ENDED" on the video. With a key from an
-earlier purchase, the heading reads **License** and the line "Licensed to <e-mail>
-(KlarCam 1.x)". A problem with a stored key shows in red above that line.
+current version.", and the preview shows "BETA ENDED" on the video. With a license key
+from an earlier version, the heading reads **License** and the line "Licensed to
+<e-mail> (KlarCam 1.x)". A problem with a stored key shows in red above that line.
 
 ## How the controls work together
 
@@ -573,5 +573,5 @@ earlier purchase, the heading reads **License** and the line "Licensed to <e-mai
   on the processed frame.
 - **Vectorscope and debug views** are part of the filter's output in OBS. In the app the
   vectorscope stays in the app, a debug view does not.
-- **The free beta** covers the app and the filter in OBS alike. A key from an earlier
-  purchase is stored once in `%APPDATA%\KlarCam` and works in both.
+- **The free beta** covers the app and the filter in OBS alike. A license key from an
+  earlier version is stored once in `%APPDATA%\KlarCam` and works in both.

@@ -154,13 +154,9 @@ open the camera again. Switch the camera off and on in the call app, or restart 
 - After that date this version passes the camera picture through unchanged. The app
   shows "BETA ENDED" on the video, and the filter's license line says that the beta
   ended.
-- License keys bought earlier stay valid on the terms under which they were bought,
-  and the app shows them as licensed. [klarcam.com/key](https://klarcam.com/key) sends
-  a lost key again. If a stored key no longer passes, the app shows the reason in red
+- A license key from an earlier version stays stored, and the app shows it as
+  "Licensed to ...". If a stored key no longer passes, the app shows the reason in red
   under **Status**, and the filter shows it in brackets on its license line.
-
-Questions about an earlier purchase or a key go to hello@klarcam.com, never into a
-public issue.
 
 ## Picture problems
 
