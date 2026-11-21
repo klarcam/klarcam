@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Issues are public: **never post your license key or your e-mail address.**
+        Issues are public: **never post your e-mail address.**
 
         Many answers are in the [parameter reference](https://github.com/klarcam/klarcam/blob/main/docs/parameters.md) and on the [troubleshooting page](https://github.com/klarcam/klarcam/blob/main/docs/troubleshooting.md).
   - type: textarea
@@ -28,5 +28,5 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: My license key and my e-mail address appear nowhere in this question.
+        - label: My e-mail address appears nowhere in this question.
           required: true

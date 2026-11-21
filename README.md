@@ -172,7 +172,7 @@ GitHub account, which is free.
 - Choose a form: **Bug report**, **Feature request**, **Feedback** or **Question**.
   The bug report asks for what helps: Windows version, GPU and driver, OBS version,
   KlarCam version and the status lines.
-- Issues are public. **Never post your license key or your e-mail address.**
+- Issues are public. **Never post your e-mail address.**
 - A security problem does not belong in a public issue: see [SECURITY.md](SECURITY.md).
 
 ## About this repository

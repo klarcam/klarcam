@@ -2,7 +2,7 @@
 
 If nothing here helps, [open a bug report](https://github.com/klarcam/klarcam/issues/new/choose) with the
 status lines described in [Collecting the details for a report](#collecting-the-details-for-a-report).
-Never post your license key or your e-mail address in an issue.
+Never post your e-mail address in an issue.
 
 Contents:
 [The picture passes through unchanged](#the-picture-passes-through-unchanged) ·

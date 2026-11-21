@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea. Issues are public: **never post your license key or your e-mail address.**
+        Thanks for the idea. Issues are public: **never post your e-mail address.**
   - type: dropdown
     id: where
     attributes:
@@ -40,5 +40,5 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: My license key and my e-mail address appear nowhere in this request.
+        - label: My e-mail address appears nowhere in this request.
           required: true

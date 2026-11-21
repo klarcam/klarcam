@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your feedback. Issues are public: **never post your license key or your e-mail address.**
+        Thanks for your feedback. Issues are public: **never post your e-mail address.**
 
         If something does not work as described, the bug report asks for the details that help. A new idea fits the feature request.
   - type: dropdown
@@ -37,5 +37,5 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: My license key and my e-mail address appear nowhere in this feedback.
+        - label: My e-mail address appears nowhere in this feedback.
           required: true
