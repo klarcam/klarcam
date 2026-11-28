@@ -23,8 +23,10 @@ best. **Refresh** lists cameras you plug in later.
 
 ## 3. Use it in your call app
 
-In Zoom, Teams, Meet or any other app, choose the camera **KlarCam**. Once the app
-reads it, the **Virtual camera** section shows "An app is receiving the camera".
+In Zoom, Teams or Meet, choose the camera **KlarCam**; which other apps list it is on
+the [troubleshooting page](troubleshooting.md#the-virtual-camera-klarcam-is-not-listed).
+Once the app reads it, the **Virtual camera** section shows "An app is receiving the
+camera".
 
 - KlarCam has to run. Closing its window hides it to the tray, and the camera keeps
   working. To quit, right-click the tray icon and choose **Quit KlarCam**.

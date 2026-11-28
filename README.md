@@ -6,7 +6,7 @@ key light computed from the 3D shape of your face, sets your exposure and the
 background's separately, and corrects skin tone on the vectorscope's skin line.
 Everything runs locally on your graphics card. Windows 10 and 11.
 
-**Free beta until 31 December 2027:** everything works, no key, no sign-up. See
+**Free beta until 31 December 2027:** free to use, no key, no sign-up. See
 [Free beta](#free-beta).
 
 [Website](https://klarcam.com) ·
@@ -96,8 +96,9 @@ button. Check the SHA-256 first.
   Direct3D 12.
 - For the filter: OBS Studio 33 or newer, with Direct3D 11 as its renderer (OBS's
   default on Windows).
-- A camera Windows sees: a webcam, an HDMI capture card, or a software camera such
-  as NVIDIA Broadcast or OBS Virtual Camera. 1080p or more works best.
+- A camera that Windows offers as a video device: a webcam, an HDMI capture card, or
+  a software camera such as NVIDIA Broadcast or OBS Virtual Camera. 1080p or more
+  works best.
 - Both setups install for your Windows user and need no admin rights.
 
 ## Install
@@ -111,9 +112,10 @@ button. Check the SHA-256 first.
    ticked, the app setup also replaces a filter-only install (**KlarCam Filter**).
 3. Start KlarCam. It opens your camera (the one you used last, or the first one it
    finds) and registers the virtual camera **KlarCam** for your Windows user.
-4. In Zoom, Teams, Meet or any other app, choose the camera **KlarCam**. KlarCam has
-   to run for that: closing its window hides it to the tray, and the camera keeps
-   working.
+4. In Zoom, Teams or Meet, choose the camera **KlarCam**; which other apps list it is
+   in [Troubleshooting](docs/troubleshooting.md#the-virtual-camera-klarcam-is-not-listed).
+   KlarCam has to run for that: closing its window hides it to the tray, and the
+   camera keeps working.
 
 ### Only the filter for OBS Studio
 
@@ -153,8 +155,7 @@ Windows Settings > Apps > Installed apps, then **KlarCam** (the app setup) or
   have no key field.
 - **After 31 December 2027** this version passes the camera picture through unchanged
   and says so.
-- **Terms:** [klarcam.com/terms](https://klarcam.com/terms). The English version is
-  binding.
+- **Terms:** [klarcam.com/terms](https://klarcam.com/terms).
 
 ## Documentation
 

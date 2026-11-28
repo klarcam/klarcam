@@ -33,8 +33,8 @@ use **Copy Filters**, then **Paste Filters** on the other source.
 
 ## 3. Free beta
 
-KlarCam is a free beta until 31 December 2027: everything works, and no key is
-needed. At the top of the filter's properties, a line says so:
+KlarCam is a free beta until 31 December 2027: free to use, and no key is needed. At
+the top of the filter's properties, a line says so:
 
 `Free beta: everything works until 31 Dec 2027. Newer versions at klarcam.com.`
 

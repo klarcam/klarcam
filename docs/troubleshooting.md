@@ -149,8 +149,8 @@ open the camera again. Switch the camera off and on in the call app, or restart 
 
 ## The free beta
 
-- Until 31 December 2027 everything works without a key, in the app and in the filter
-  for OBS Studio. Neither has a key field.
+- Until 31 December 2027 the app and the filter for OBS Studio are free to use, without
+  a key. Neither has a key field.
 - After that date this version passes the camera picture through unchanged. The app
   shows "BETA ENDED" on the video, and the filter's license line says that the beta
   ended.
